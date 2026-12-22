@@ -1,0 +1,519 @@
+{
+  "schema_version": 2,
+  "target": "LeakRemovalRange",
+  "discipline": "math-bio",
+  "sources_sha256": "dc999a46bb8d7bafe5de7bdbecf9346ef288d5b8d01c38a452c4db7c6e22c300",
+  "scope": {
+    "axiom_reports": 330,
+    "specification_definitions": 53,
+    "compared_theorems": 5,
+    "supporting": 325,
+    "note": "Verify.lean has 330 distinct standalone #print axioms queries, covering the five compared theorems and 325 other queried declarations. Helpers such as exists_eigenpair_continuation lack separate reports. The comparator also checks 53 definitions. The packet lists 40 domain definitions. Only C1–C5 in the informal claim ledger enter the claim count."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "For every strongly connected, loopless linear compartmental model on `n >= 1` vertices with `m >= 1` inputs, one output `O`, one leak `ell`, generic parent identifiability (`rank J_F = p = |E| + 1`), and excess coefficient slots `s = #F - p`, removing the sole leak yields defect `d = |E| - rank J_G` and leak multiplicity `nu` (the largest integer `k` such that `h^k` divides every `p`-row minor of `J_F` in `Q[k, h]`) satisfying `d <= nu`, `max(0, m - 1 - s) <= d`, `d <= m` when `O not in I`, and `d <= m - 1` when `O in I`. Moreover, the subsets of the strictly positive rate orthants attaining `parentGenericRank` and `leaklessGenericRank` are open and dense, and at every positive edge-rate point attaining `leaklessGenericRank`, the local fiber of the leakless coefficient map is cut out by `|E| - d` coordinates in a real-analytic chart (local fiber dimension `d`).",
+      "lean_theorem": "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+      "lean_statement_sha256": "90008e9b4d783a5afb09b060662a7e502e3cd45dee0c1a8114d7e072299083bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LeakRemovalRange.Sanity.universal_bounds_and_leak_multiplicity_hyp_sat",
+      "justification": "Validity allows all leak and output coincidences. The indicator improves the upper bound precisely at an input output vertex. Each maximum-rank set is open and dense relative to its positive orthant. At every qualifying edge point a local iff sets the rank-many coordinates to zero, leaving d free."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "For every `m >= 1`, version `ver` in `{A, B}`, subdivision length `q >= 0`, any omitted subset `omitOpt` of optional `V_i -> O` edges of size `t`, and any skipped subset `skipCross` of optional cross edges out of `W_2, ..., W_m` of size `c`, the explicit `2m + 2 + q`-vertex model `witnessModel m hm ver q omitOpt skipCross` is valid (loopless, strongly connected, `m` inputs `{U, W_2, ..., W_m}`, sole output `O not in I`, sole leak `U in I`), generically locally identifiable, and satisfies `s = m * q + t + c` and `nu = d = m - t` in version A or `nu = d = m - 1 - t` in version B.",
+      "lean_theorem": "LeakRemovalRange.witness_family_exact_invariants",
+      "lean_statement_sha256": "25c3d2baac4f1bbc0a44da753d48b663e449c9fa206806c1b9f5fd7658e992f1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LeakRemovalRange.Sanity.witness_family_exact_invariants_hyp_sat",
+      "justification": "The model fixes U as the leak, U and W₂ through Wₘ as inputs and O as the separate output. Both omission sets range independently over all allowed subsets, including exhaustion. All q are allowed. The full-rank minor and surviving symmetry directions give ν = d in both versions, with excess mq + t + c."
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "For every integer `m >= 1`, `s >= 0`, and `d >= 0`, there exists a valid strongly connected generically locally identifiable linear compartmental model with `m` inputs, one separate output (`O not in I`), one leak, excess `s`, and leak-removal defect `d` if and only if `max(0, m - 1 - s) <= d <= m`; moreover, every integer `d` in this interval is attained with `nu = d` and the sole leak located at an input.",
+      "lean_theorem": "LeakRemovalRange.exact_defect_range_classification",
+      "lean_statement_sha256": "cd9b00e9f68b102c282b6b1839d32459a6bd23bf1e677cf6fec62951b47cd516",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LeakRemovalRange.Sanity.exact_defect_range_classification_hyp_sat",
+      "justification": "The equivalence quantifies over arbitrary n by existence, with no constraint on leak placement. A second clause realizes both extra conditions on the same model. The natural parameters cover all allowed integers. When m = 1 the remainder is zero and either endpoint is attained for every s."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "For every `m >= 1`, any valid strongly connected generically locally identifiable square (`s = 0`) model with `m` inputs and separate output (`O not in I`) has `d = m - 1` or `d = m`. Both values occur on `2m + 2` vertices with the same input, output, and leak sets, differing by replacing the single edge `V_1 -> O` (version A, `d = nu = m`) with `O -> U` (version B, `d = nu = m - 1`). For `m = 2`, both six-vertex parents have `p = 15` rates and `14` surviving edge rates with leakless generic ranks `13` (version B) and `12` (version A).",
+      "lean_theorem": "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+      "lean_statement_sha256": "4e59e615fc756a500ff39b399e6e259fcacf6556021703450e7b7d4fd5f11f73",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LeakRemovalRange.Sanity.square_dichotomy_and_six_vertex_pair_hyp_sat",
+      "justification": "The universal implication and the two constructions give both square values. Membership, nonmembership and exact erase/insert equality certify a single replacement at fixed inputs, output and leak. The zero-based V₀ is source V₁. The six-vertex ranks are 13 for B and 12 for A."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "For every valid strongly connected generically locally identifiable square (`s = 0`) model on `n >= 1` vertices with `nu = d`, there exists an open dense subset `U` of the strictly positive leak hyperplane (`k > 0`, `h = 0`) such that at every point `p_0 = (k_0, 0)` with `k_0 in U`, there exist centered real-analytic local coordinate charts `Phi` at `p_0` and `Psi` at `F(p_0)` in which the parent coefficient map has the form `(x, tau, y) |-> (x, tau, tau * y)` on `R^{p - 1 - d} x R x R^d`, and locally near `p_0` the hyperplane `tau = 0` coincides with the leak hyperplane `h = 0`.",
+      "lean_theorem": "LeakRemovalRange.square_local_real_analytic_normal_form",
+      "lean_statement_sha256": "3b58997dc5555b42a4381be21b6ac22d66c035f2dc05f8e5b56e1ccf6b9e0af2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "LeakRemovalRange.Sanity.square_local_real_analytic_normal_form_hyp_sat",
+      "justification": "The assumptions include ν = d and s = 0 for any valid full-rank parent. Positive k with h = 0 parameterizes the stated hyperplane. One open dense set suffices. Both analytic charts are centered, the map identity holds on a neighborhood of zero, and the local iff identifies the two zero sets."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "LeakRemovalRange.compMatrix",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction takes place in a matrix ring over a commutative ring. It subtracts the leak rate on the leak diagonal, preserving its sign."
+    },
+    {
+      "declaration": "LeakRemovalRange.defect",
+      "kind": "nat_truncating_sub",
+      "justification": "Bounds.lean:35 bounds leakless rank by the number of edge columns. The natural difference is the actual nullity."
+    },
+    {
+      "declaration": "LeakRemovalRange.edgeElemMatrix",
+      "kind": "nat_truncating_sub",
+      "justification": "Both indicators are valued in the coefficient ring, so the source diagonal receives −1 for a loopless edge. No natural subtraction occurs."
+    },
+    {
+      "declaration": "LeakRemovalRange.exact_defect_range_classification",
+      "kind": "nat_truncating_sub",
+      "justification": "In both clauses natural subtraction computes exactly max(0,m−1−s), including s ≥ m−1."
+    },
+    {
+      "declaration": "LeakRemovalRange.excessSlots",
+      "kind": "nat_truncating_sub",
+      "justification": "Full parent column rank forces at least p rows. NormalForm.lean:65–73 derives equality at zero excess. C2 proves full rank for each constructed model."
+    },
+    {
+      "declaration": "LeakRemovalRange.leakMultiplicity",
+      "kind": "junk_value_api",
+      "justification": "Exponent zero qualifies. Full column rank gives a nonzero minor whose total degree bounds the exponents. Bounds.lean:39–65 proves attainment and the divisibility equivalence. Repeated rows only add zero minors."
+    },
+    {
+      "declaration": "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+      "kind": "nat_truncating_sub",
+      "justification": "The outer hypothesis m ≥ 1 makes m−1 exact in the universal alternative and the B construction, including m = 1."
+    },
+    {
+      "declaration": "LeakRemovalRange.square_local_real_analytic_normal_form",
+      "kind": "nat_truncating_sub",
+      "justification": "Defect is bounded by the edge count, so subtracting it leaves exactly the leakless rank p−1−d, including rank zero."
+    },
+    {
+      "declaration": "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+      "kind": "nat_truncating_sub",
+      "justification": "The lower bound is the intended positive part. Nonempty inputs guarantee the output membership indicator never exceeds the input count."
+    },
+    {
+      "declaration": "LeakRemovalRange.witness_family_exact_invariants",
+      "kind": "nat_truncating_sub",
+      "justification": "The subset premise and the optional edge count in WitnessGraph.lean bound the omission count by m for A and m−1 for B. Both formulas allow zero survivors."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "domain_model_checks": [
+    {
+      "decl": "LeakRemovalRange.IsAnalyticChartAt",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard real-analytic local coordinates, sources/target.md:91-98",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The open partial homeomorphism contains the base point, sends it to zero, and has analytic forward and inverse germs at the corresponding centers."
+    },
+    {
+      "decl": "LeakRemovalRange.IsGenLocallyIdentifiable",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, generic local identifiability criterion, sources/target.md:29-32",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Full generic column rank of the polynomial coefficient map is equivalent to generic local injectivity by the inverse and constant rank theorems. The definition uses all parent parameters."
+    },
+    {
+      "decl": "LeakRemovalRange.IsNonconstant",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard multivariate polynomial algebra, sources/target.md:21-23",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Excluding every rational scalar polynomial excludes precisely the constants, including zero. Rational polynomial coefficients suffice for the symbolic compartmental construction."
+    },
+    {
+      "decl": "LeakRemovalRange.IsStronglyConnected",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), Conjecture 4.5, directed strong connectivity, sources/target.md:7-12",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Reflexive transitive closure of the directed edge relation expresses reachability for every ordered vertex pair, including the length-zero path from a vertex to itself."
+    },
+    {
+      "decl": "LeakRemovalRange.IsValidLCM",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, Conjecture 2.15, sources/target.md:7-17",
+      "restrictions": [
+        "Requires a nonempty, loopless, strongly connected directed graph and at least one input.",
+        "The underlying LCM type permits exactly one output and exactly one leak."
+      ],
+      "stated_in": [
+        "README.md",
+        "project.description",
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "These conditions faithfully implement the stated admissible parent class. Strong connectivity and nonempty inputs are substantive hypotheses beyond general compartmental model data. Output-input overlap remains permitted."
+    },
+    {
+      "decl": "LeakRemovalRange.LCM",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), linear compartmental model graph and distinguished vertex sets, sources/target.md:11-19",
+      "restrictions": [
+        "Exactly one output compartment.",
+        "Exactly one leak compartment.",
+        "Finite directed edge set without parallel edges."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified",
+      "notes": "README.md:14 explicitly discloses one output, one leak, and a simple directed edge set without parallel edges. The Finset of ordered vertex pairs excludes parallel edges. IsValidLCM separately imposes loop exclusion, nonempty inputs, and strong connectivity."
+    },
+    {
+      "decl": "LeakRemovalRange.LeakPowDividesMinors",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard determinantal ideals and polynomial divisibility, sources/target.md:43-45",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The row function selects p rows while retaining every parameter column. Every maximal minor occurs up to sign, and repeated row selections contribute zero determinants divisible by every power."
+    },
+    {
+      "decl": "LeakRemovalRange.PosOrthant",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard strictly positive real parameter orthant, sources/target.md:58-59",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Coordinatewise strict positivity excludes zero and negative rates. The empty parameter index correctly gives the singleton zero-dimensional orthant."
+    },
+    {
+      "decl": "LeakRemovalRange.WitnessVersion",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization construction, sources/target.md:76-77",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The two distinct constructors encode exactly versions A and B. Their edge differences are implemented by witnessFixedEdges and witnessOptEdges."
+    },
+    {
+      "decl": "LeakRemovalRange.compMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, compartmental matrix convention, sources/target.md:13-19",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each directed edge contributes its rate at the destination row and source column and subtracts it from the source diagonal. The unique leak rate is subtracted at its own diagonal. Option indexing separates every free rate."
+    },
+    {
+      "decl": "LeakRemovalRange.defect",
+      "discipline": "math-bio",
+      "canonical_reference": "Generic Jacobian nullity and constant rank theorem, sources/target.md:35-42",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The edge count minus leakless generic rank is the generic fiber dimension. Rank cannot exceed the number of edge columns, so natural subtraction cannot truncate a negative difference."
+    },
+    {
+      "decl": "LeakRemovalRange.denomPoly",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), input-output determinant formula, sources/target.md:21-28",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The determinant of the characteristic matrix is det(zI-A), with the correct sign convention and no common-factor cancellation."
+    },
+    {
+      "decl": "LeakRemovalRange.edgeElemMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard compartmental flow matrix for a directed edge, sources/target.md:13-17",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For j→i the matrix is (e_i-e_j)e_jᵀ. It transfers mass from the source to the destination and has zero column sums. Sanity.lean checks the orientation and signs."
+    },
+    {
+      "decl": "LeakRemovalRange.excessSlots",
+      "discipline": "math-bio",
+      "canonical_reference": "Coefficient-map dimension excess, sources/target.md:29-34",
+      "restrictions": [
+        "Agrees with the signed difference #F-p only when #F≥p, as guaranteed by generic local identifiability of the parent."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified",
+      "notes": "README.md:14 explicitly states that full generic parent column rank ensures #F≥p, so natural subtraction matches the signed difference #F-p. Natural subtraction would return zero for an undersized coefficient map."
+    },
+    {
+      "decl": "LeakRemovalRange.leakElemMatrix",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard compartmental leak contribution, sources/target.md:14-17",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The matrix is the single diagonal projector e_ℓe_ℓᵀ. Multiplication by the leak rate and subtraction in compMatrix give the required negative outflow."
+    },
+    {
+      "decl": "LeakRemovalRange.leakMultiplicity",
+      "discipline": "math-bio",
+      "canonical_reference": "Common h-adic order of maximal Jacobian minors, sources/target.md:29-32,43-45",
+      "restrictions": [
+        "A finite largest exponent requires at least one nonzero full-column minor, equivalently full generic parent column rank."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified",
+      "notes": "README.md:14 explicitly states that full generic parent column rank guarantees at least one nonzero full-column minor, making the largest exponent finite. The exponent set contains zero and is bounded by the degree in h of a nonzero maximal minor, so its natural supremum is the required maximum. If all maximal minors vanish, the natural supremum cannot represent infinite multiplicity."
+    },
+    {
+      "decl": "LeakRemovalRange.leaklessGenericRank",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard generic Jacobian rank over a rational function field, sources/target.md:29-30,35-42",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The specialized Jacobian is extended to ℚ(k) using only surviving edge variables. Retained zero rows do not affect rank, and scalar extension to real rational functions preserves it."
+    },
+    {
+      "decl": "LeakRemovalRange.leaklessJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), leak removal and coefficient-map Jacobian, sources/target.md:35-42",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Specialization h=0 precedes differentiation with respect to each surviving edge. Parent slots becoming constant contribute zero rows, exactly preserving the rank and kernel of the reduced coefficient Jacobian."
+    },
+    {
+      "decl": "LeakRemovalRange.leaklessJacobianReal",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard real polynomial differentiation and evaluation, sources/target.md:35-42,58-59",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Entrywise real evaluation of the specialized symbolic derivatives gives the real Jacobian with only edge-rate columns. Constant padded coordinates retain zero derivatives."
+    },
+    {
+      "decl": "LeakRemovalRange.leaklessMapReal",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, leak removal by specialization, sources/target.md:35-42",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates F(k,0) on edge rates alone. Its parent-indexed codomain retains coordinates that become constant after removal. Deleting those coordinates gives the nonconstant-only map with identical fibers and differential ranks."
+    },
+    {
+      "decl": "LeakRemovalRange.numPoly",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), input-output cofactor formula, sources/target.md:21-28",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The output row and input column of adj(zI-A) give e_Oᵀadj(zI-A)e_i, including the transposed cofactor orientation and sign. No factors are cancelled."
+    },
+    {
+      "decl": "LeakRemovalRange.paramCount",
+      "discipline": "math-bio",
+      "canonical_reference": "Independent compartmental edge and leak parameters, sources/target.md:13-17",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The finite edge cardinality plus one counts exactly the independent edge rates and the unique parent leak rate."
+    },
+    {
+      "decl": "LeakRemovalRange.parentGenericRank",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, generic Jacobian criterion, sources/target.md:29-32",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes matrix rank after embedding the parent polynomial ring into ℚ(k,h). Nonzero minors characterize generic rank and remain nonzero under extension of the coefficient field to ℝ."
+    },
+    {
+      "decl": "LeakRemovalRange.parentJacobian",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), coefficient-map Jacobian, sources/target.md:21-32",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Rows index nonconstant coefficient slots and columns index all edge and leak parameters. Each entry is the corresponding formal partial derivative over ℚ."
+    },
+    {
+      "decl": "LeakRemovalRange.parentJacobianReal",
+      "discipline": "math-bio",
+      "canonical_reference": "Standard real Jacobian of a polynomial map, sources/target.md:29-32,58-59",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluating the symbolic Jacobian entrywise at a real parent rate vector gives the derivative matrix of the real coefficient map, including its leak column."
+    },
+    {
+      "decl": "LeakRemovalRange.parentMapReal",
+      "discipline": "math-bio",
+      "canonical_reference": "Chan-Johnston-Shiu-Sobieska-Spinner, arXiv:2102.04417v2, coefficient map, sources/target.md:21-32",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real algebra evaluation assigns independent rates to all symbolic variables and returns one value for every retained coefficient slot. Equal coefficient polynomials in distinct slots remain separately indexed."
+    },
+    {
+      "decl": "LeakRemovalRange.parentSlots",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), nonconstant input-output coefficients, sources/target.md:21-28",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Filtering the polynomial-and-power index set retains exactly coefficients nonconstant in the rates, preserving distinct slots even when their polynomial values agree."
+    },
+    {
+      "decl": "LeakRemovalRange.setLeakZero",
+      "discipline": "math-bio",
+      "canonical_reference": "Gross-Harrington-Meshkat-Shiu (2019), Conjecture 4.5, leak removal, sources/target.md:35-37",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The evaluation homomorphism fixes rational constants, sends the leak indeterminate to zero and preserves each edge indeterminate in the smaller polynomial ring. Graph and measurement indices remain unchanged."
+    },
+    {
+      "decl": "LeakRemovalRange.slotPoly",
+      "discipline": "math-bio",
+      "canonical_reference": "Compartmental input-output coefficient extraction, sources/target.md:21-28",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The optional input index distinguishes the determinant from each numerator. Powers zero through n−1 include all potentially nonconstant coefficients because the determinant is monic of degree n and adjugate entries have degree at most n−1."
+    },
+    {
+      "decl": "LeakRemovalRange.squareNormalForm",
+      "discipline": "math-bio",
+      "canonical_reference": "Real-analytic normal form specified in sources/target.md:91-98",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The map preserves x and τ and scales every component of y by τ. The theorem supplies r=|E|−d=p−1−d and separately identifies the zero-τ hyperplane with the zero-leak hyperplane."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessChainEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization subdivision, sources/target.md:73-74,83-84",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For q=0 the direct edge O→W₁ is retained. Positive q gives O→P₁, consecutive internal edges and P_q→W₁, forming exactly q+1 separately parameterized segments."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessCrossEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization optional cross edges, sources/target.md:79-83",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Positive zero-based source indices represent branches 2 through m. Every different destination branch contributes both W_i→W_j and W_i→V_j, giving 2(m−1)² eligible edges for m≥1."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessFixedEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization mandatory edges, sources/target.md:73-83",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Includes U→O, the first subdivided branch, remaining O→W_i edges, all three mandatory edges per branch, and every fixed W₁→V_j for j≥2. O→U occurs exactly in B. Removable edge classes are separate."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessModel",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit linear compartmental realization family, sources/target.md:67-89",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Combines mandatory edges with independently reduced optional and cross-edge sets on 2m+2+q vertices. Inputs are U and W₂ through W_m, output is O, and the leak is at U. C2 explicitly requires each omission set to be a subset of its eligible edges."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessO",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization output vertex, sources/target.md:69-71",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index 1 uniquely labels O, distinct from U, every branch vertex and every subdivision vertex. witnessModel assigns it as the sole output."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessOptEdges",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization optional output edges, sources/target.md:76-77,82-83",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Version A admits all m edges V_i→O. Version B excludes exactly the zero-based first branch, leaving m−1 eligible edges for m≥1."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessP",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization fresh subdivision vertices, sources/target.md:73-74",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The index 2m+2+ℓ for ℓ in Fin q assigns q distinct fresh vertices immediately after all original vertices, with no collision or unused subdivision index."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessU",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization input and leak vertex, sources/target.md:69-71",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index 0 uniquely labels U. The model construction uses this same vertex as an input and the unique leak compartment."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessV",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization paired branch vertices, sources/target.md:69-80",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index 2i+3 labels V_{i+1} for zero-based i. These odd indices are distinct from U, O, the even W indices and all subdivision vertices."
+    },
+    {
+      "decl": "LeakRemovalRange.witnessW",
+      "discipline": "math-bio",
+      "canonical_reference": "Explicit realization paired branch vertices, sources/target.md:69-80",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Index 2i+2 labels W_{i+1} for zero-based i. The resulting distinct even indices correctly support the special first branch and the remaining input branches."
+    }
+  ],
+  "shipped_source_files": 21
+}

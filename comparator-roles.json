@@ -1,0 +1,14 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "main exact defect-range classification, universal bounds, explicit witness family invariants, square dichotomy and six-vertex pair, or centered square real-analytic local normal form"
+  },
+  "roles": {
+    "LeakRemovalRange.universal_bounds_and_leak_multiplicity": "core",
+    "LeakRemovalRange.witness_family_exact_invariants": "core",
+    "LeakRemovalRange.exact_defect_range_classification": "core",
+    "LeakRemovalRange.square_dichotomy_and_six_vertex_pair": "core",
+    "LeakRemovalRange.square_local_real_analytic_normal_form": "core"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+    "LeakRemovalRange.witness_family_exact_invariants",
+    "LeakRemovalRange.exact_defect_range_classification",
+    "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+    "LeakRemovalRange.square_local_real_analytic_normal_form"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

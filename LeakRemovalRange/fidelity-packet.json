@@ -1,0 +1,464 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.IsAnalyticChartAt",
+      "type": "{E : Type u_1} →\n  {F : Type u_2} →\n    [inst : NormedAddCommGroup E] →\n      [NormedSpace ℝ E] → [inst_2 : NormedAddCommGroup F] → [NormedSpace ℝ F] → OpenPartialHomeomorph E F → E → Prop",
+      "value": "fun {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (Φ : OpenPartialHomeomorph E F) (a : E) =>\n  a ∈ Φ.source ∧ ↑Φ a = 0 ∧ AnalyticAt ℝ (↑Φ) a ∧ AnalyticAt ℝ (↑Φ.symm) 0",
+      "value_typed": "fun {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (Φ : OpenPartialHomeomorph E F) (a : E) =>\n  a ∈ Φ.source ∧ (↑Φ : E → F) a = 0 ∧ AnalyticAt ℝ (↑Φ : E → F) a ∧ AnalyticAt ℝ (↑Φ.symm : F → E) 0"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.IsGenLocallyIdentifiable",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → Prop",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => LeakRemovalRange.parentGenericRank M = LeakRemovalRange.paramCount M"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.IsNonconstant",
+      "type": "{σ : Type u_1} → MvPolynomial σ ℚ → Prop",
+      "value": "fun {σ : Type u_1} (P : MvPolynomial σ ℚ) => ∀ (c : ℚ), P ≠ MvPolynomial.C c",
+      "value_typed": "fun {σ : Type u_1} (P : MvPolynomial σ ℚ) => ∀ (c : ℚ), P ≠ (MvPolynomial.C : ℚ → MvPolynomial σ ℚ) c"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.IsStronglyConnected",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → Prop",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  ∀ (u v : Fin n), Relation.ReflTransGen (fun (x y : Fin n) => (x, y) ∈ M.edges) u v"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.IsValidLCM",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → Prop",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  1 ≤ n ∧ (∀ e ∈ M.edges, e.1 ≠ e.2) ∧ M.inputs.Nonempty ∧ LeakRemovalRange.IsStronglyConnected M"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "Finset (Fin n × Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "inputs",
+              "type": "Finset (Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "output",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "leak",
+              "type": "Fin n"
+            }
+          ],
+          "name": "LeakRemovalRange.LCM.mk",
+          "type": "{n : ℕ} → Finset (Fin n × Fin n) → Finset (Fin n) → Fin n → Fin n → LeakRemovalRange.LCM n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "LeakRemovalRange.LCM.edges",
+          "type": "Finset (Fin n × Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "inputs",
+          "projection": "LeakRemovalRange.LCM.inputs",
+          "type": "Finset (Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "output",
+          "projection": "LeakRemovalRange.LCM.output",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "leak",
+          "projection": "LeakRemovalRange.LCM.leak",
+          "type": "Fin n"
+        }
+      ],
+      "kind": "structure",
+      "name": "LeakRemovalRange.LCM",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.LeakPowDividesMinors",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ → Prop",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (k : ℕ) =>\n  ∀ (rows : Option ↥M.edges → ↥(LeakRemovalRange.parentSlots M)),\n    MvPolynomial.X none ^ k ∣ ((LeakRemovalRange.parentJacobian M).submatrix rows id).det"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.PosOrthant",
+      "type": "(σ : Type u_1) → Set (σ → ℝ)",
+      "value": "fun (σ : Type u_1) => {r : σ → ℝ | ∀ (v : σ), 0 < r v}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "LeakRemovalRange.WitnessVersion.A",
+          "type": "LeakRemovalRange.WitnessVersion"
+        },
+        {
+          "arguments": [],
+          "name": "LeakRemovalRange.WitnessVersion.B",
+          "type": "LeakRemovalRange.WitnessVersion"
+        }
+      ],
+      "kind": "inductive",
+      "name": "LeakRemovalRange.WitnessVersion",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.compMatrix",
+      "type": "{n : ℕ} →\n  {R : Type u_1} → [CommRing R] → (M : LeakRemovalRange.LCM n) → (Option ↥M.edges → R) → Matrix (Fin n) (Fin n) R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → R) =>\n  ∑ e : ↥M.edges, r (some e) • LeakRemovalRange.edgeElemMatrix ↑e - r none • LeakRemovalRange.leakElemMatrix M.leak",
+      "value_typed": "fun {n : ℕ} {R : Type u_1} [CommRing R] (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → R) =>\n  ∑ e : ↥M.edges, r (some e) • LeakRemovalRange.edgeElemMatrix (↑e : Fin n × Fin n) -\n    r none • LeakRemovalRange.leakElemMatrix M.leak"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.defect",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => M.edges.card - LeakRemovalRange.leaklessGenericRank M"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.denomPoly",
+      "type": "{n : ℕ} → {R : Type u_1} → [inst : CommRing R] → (M : LeakRemovalRange.LCM n) → (Option ↥M.edges → R) → Polynomial R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → R) =>\n  (LeakRemovalRange.compMatrix M r).charmatrix.det"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.edgeElemMatrix",
+      "type": "{n : ℕ} → {R : Type u_1} → [Ring R] → Fin n × Fin n → Matrix (Fin n) (Fin n) R",
+      "value": "fun {n : ℕ} {R : Type u_1} [Ring R] (e : Fin n × Fin n) (i j : Fin n) =>\n  if j = e.1 then (if i = e.2 then 1 else 0) - if i = e.1 then 1 else 0 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.excessSlots",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => (LeakRemovalRange.parentSlots M).card - LeakRemovalRange.paramCount M"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leakElemMatrix",
+      "type": "{n : ℕ} → {R : Type u_1} → [Ring R] → Fin n → Matrix (Fin n) (Fin n) R",
+      "value": "fun {n : ℕ} {R : Type u_1} [Ring R] (ℓ i j : Fin n) => if i = ℓ ∧ j = ℓ then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leakMultiplicity",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => sSup {k : ℕ | LeakRemovalRange.LeakPowDividesMinors M k}"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leaklessGenericRank",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  ((LeakRemovalRange.leaklessJacobian M).map\n      ⇑(algebraMap (MvPolynomial ↥M.edges ℚ) (FractionRing (MvPolynomial ↥M.edges ℚ)))).rank",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  ((LeakRemovalRange.leaklessJacobian M).map\n      (⇑(algebraMap (MvPolynomial ↥M.edges ℚ) (FractionRing (MvPolynomial ↥M.edges ℚ))) :\n        MvPolynomial ↥M.edges ℚ → FractionRing (MvPolynomial ↥M.edges ℚ))).rank"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leaklessJacobian",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → Matrix (↥(LeakRemovalRange.parentSlots M)) (↥M.edges) (MvPolynomial ↥M.edges ℚ)",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : ↥(LeakRemovalRange.parentSlots M)) (e : ↥M.edges) =>\n  (MvPolynomial.pderiv e) ((LeakRemovalRange.setLeakZero M) (LeakRemovalRange.slotPoly M ↑α))",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : ↥(LeakRemovalRange.parentSlots M)) (e : ↥M.edges) =>\n  (MvPolynomial.pderiv e : MvPolynomial ↥M.edges ℚ → MvPolynomial ↥M.edges ℚ)\n    ((LeakRemovalRange.setLeakZero M : MvPolynomial (Option ↥M.edges) ℚ → MvPolynomial ↥M.edges ℚ)\n      (LeakRemovalRange.slotPoly M (↑α : Option ↥M.inputs × Fin n)))"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leaklessJacobianReal",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → (↥M.edges → ℝ) → Matrix ↥(LeakRemovalRange.parentSlots M) ↥M.edges ℝ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (k : ↥M.edges → ℝ) =>\n  (LeakRemovalRange.leaklessJacobian M).map ⇑(MvPolynomial.aeval k)",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (k : ↥M.edges → ℝ) =>\n  (LeakRemovalRange.leaklessJacobian M).map (⇑(MvPolynomial.aeval k) : MvPolynomial ↥M.edges ℚ → ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.leaklessMapReal",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → (↥M.edges → ℝ) → ↥(LeakRemovalRange.parentSlots M) → ℝ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (k : ↥M.edges → ℝ) (α : ↥(LeakRemovalRange.parentSlots M)) =>\n  (MvPolynomial.aeval k) ((LeakRemovalRange.setLeakZero M) (LeakRemovalRange.slotPoly M ↑α))",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (k : ↥M.edges → ℝ) (α : ↥(LeakRemovalRange.parentSlots M)) =>\n  (MvPolynomial.aeval k : MvPolynomial ↥M.edges ℚ → ℝ)\n    ((LeakRemovalRange.setLeakZero M : MvPolynomial (Option ↥M.edges) ℚ → MvPolynomial ↥M.edges ℚ)\n      (LeakRemovalRange.slotPoly M (↑α : Option ↥M.inputs × Fin n)))"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.numPoly",
+      "type": "{n : ℕ} →\n  {R : Type u_1} → [inst : CommRing R] → (M : LeakRemovalRange.LCM n) → (Option ↥M.edges → R) → Fin n → Polynomial R",
+      "value": "fun {n : ℕ} {R : Type u_1} [CommRing R] (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → R) (i : Fin n) =>\n  (LeakRemovalRange.compMatrix M r).charmatrix.adjugate M.output i"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.paramCount",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => M.edges.card + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.parentGenericRank",
+      "type": "{n : ℕ} → LeakRemovalRange.LCM n → ℕ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  ((LeakRemovalRange.parentJacobian M).map\n      ⇑(algebraMap (MvPolynomial (Option ↥M.edges) ℚ) (FractionRing (MvPolynomial (Option ↥M.edges) ℚ)))).rank",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  ((LeakRemovalRange.parentJacobian M).map\n      (⇑(algebraMap (MvPolynomial (Option ↥M.edges) ℚ) (FractionRing (MvPolynomial (Option ↥M.edges) ℚ))) :\n        MvPolynomial (Option ↥M.edges) ℚ → FractionRing (MvPolynomial (Option ↥M.edges) ℚ))).rank"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.parentJacobian",
+      "type": "{n : ℕ} →\n  (M : LeakRemovalRange.LCM n) →\n    Matrix (↥(LeakRemovalRange.parentSlots M)) (Option ↥M.edges) (MvPolynomial (Option ↥M.edges) ℚ)",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : ↥(LeakRemovalRange.parentSlots M)) (v : Option ↥M.edges) =>\n  (MvPolynomial.pderiv v) (LeakRemovalRange.slotPoly M ↑α)",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : ↥(LeakRemovalRange.parentSlots M)) (v : Option ↥M.edges) =>\n  (MvPolynomial.pderiv v : MvPolynomial (Option ↥M.edges) ℚ → MvPolynomial (Option ↥M.edges) ℚ)\n    (LeakRemovalRange.slotPoly M (↑α : Option ↥M.inputs × Fin n))"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.parentJacobianReal",
+      "type": "{n : ℕ} →\n  (M : LeakRemovalRange.LCM n) → (Option ↥M.edges → ℝ) → Matrix (↥(LeakRemovalRange.parentSlots M)) (Option ↥M.edges) ℝ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → ℝ) =>\n  (LeakRemovalRange.parentJacobian M).map ⇑(MvPolynomial.aeval r)",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → ℝ) =>\n  (LeakRemovalRange.parentJacobian M).map (⇑(MvPolynomial.aeval r) : MvPolynomial (Option ↥M.edges) ℚ → ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.parentMapReal.eq_1",
+          "statement": "∀ {n : ℕ} (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → ℝ) (α : ↥(LeakRemovalRange.parentSlots M)), LeakRemovalRange.parentMapReal M r α = (MvPolynomial.aeval r : MvPolynomial (Option ↥M.edges) ℚ → ℝ) (LeakRemovalRange.slotPoly M (↑α : Option ↥M.inputs × Fin n))"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.parentMapReal",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → (Option ↥M.edges → ℝ) → ↥(LeakRemovalRange.parentSlots M) → ℝ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → ℝ) (α : ↥(LeakRemovalRange.parentSlots M)) =>\n  (MvPolynomial.aeval r) (LeakRemovalRange.slotPoly M ↑α)",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (r : Option ↥M.edges → ℝ) (α : ↥(LeakRemovalRange.parentSlots M)) =>\n  (MvPolynomial.aeval r : MvPolynomial (Option ↥M.edges) ℚ → ℝ)\n    (LeakRemovalRange.slotPoly M (↑α : Option ↥M.inputs × Fin n))"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.parentSlots",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → Finset (Option ↥M.inputs × Fin n)",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) =>\n  {α : Option ↥M.inputs × Fin n | LeakRemovalRange.IsNonconstant (LeakRemovalRange.slotPoly M α)}"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.setLeakZero",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → MvPolynomial (Option ↥M.edges) ℚ →+* MvPolynomial ↥M.edges ℚ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) => MvPolynomial.eval₂Hom MvPolynomial.C (Option.elim' 0 MvPolynomial.X)"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.slotPoly",
+      "type": "{n : ℕ} → (M : LeakRemovalRange.LCM n) → Option ↥M.inputs × Fin n → MvPolynomial (Option ↥M.edges) ℚ",
+      "value": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : Option ↥M.inputs × Fin n) =>\n  match α with\n  | (none, r) => (LeakRemovalRange.denomPoly M MvPolynomial.X).coeff ↑r\n  | (some i, r) => (LeakRemovalRange.numPoly M MvPolynomial.X ↑i).coeff ↑r",
+      "value_typed": "fun {n : ℕ} (M : LeakRemovalRange.LCM n) (α : Option ↥M.inputs × Fin n) =>\n  match α with\n  | (none, r) => ((LeakRemovalRange.denomPoly M MvPolynomial.X).coeff : ℕ → MvPolynomial (Option ↥M.edges) ℚ) (↑r : ℕ)\n  | (some i, r) =>\n    ((LeakRemovalRange.numPoly M MvPolynomial.X (↑i : Fin n)).coeff : ℕ → MvPolynomial (Option ↥M.edges) ℚ) (↑r : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.squareNormalForm",
+      "type": "(r d : ℕ) → (Fin r → ℝ) × ℝ × (Fin d → ℝ) → (Fin r → ℝ) × ℝ × (Fin d → ℝ)",
+      "value": "fun (r d : ℕ) (z : (Fin r → ℝ) × ℝ × (Fin d → ℝ)) => (z.1, z.2.1, z.2.1 • z.2.2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessChainEdges.eq_1",
+          "statement": "∀ (m : ℕ) (hm : 1 ≤ m), LeakRemovalRange.witnessChainEdges m hm 0 = {(LeakRemovalRange.witnessO m 0, LeakRemovalRange.witnessW m 0 ⟨0, hm⟩)}"
+        },
+        {
+          "name": "LeakRemovalRange.witnessChainEdges.eq_2",
+          "statement": "∀ (m : ℕ) (hm : 1 ≤ m) (q' : ℕ), LeakRemovalRange.witnessChainEdges m hm q'.succ = insert (LeakRemovalRange.witnessO m (q' + 1), LeakRemovalRange.witnessP m (q' + 1) ⟨0, ⋯⟩) (insert (LeakRemovalRange.witnessP m (q' + 1) ⟨q', ⋯⟩, LeakRemovalRange.witnessW m (q' + 1) ⟨0, hm⟩) (Finset.image (fun (ℓ : Fin q') => (LeakRemovalRange.witnessP m (q' + 1) ⟨(↑ℓ : ℕ), ⋯⟩, LeakRemovalRange.witnessP m (q' + 1) ⟨(↑ℓ : ℕ) + 1, ⋯⟩)) Finset.univ))"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessChainEdges",
+      "type": "(m : ℕ) → 1 ≤ m → (q : ℕ) → Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))",
+      "value": "fun (m : ℕ) (hm : 1 ≤ m) (q : ℕ) =>\n  match q with\n  | 0 => {(LeakRemovalRange.witnessO m 0, LeakRemovalRange.witnessW m 0 ⟨0, hm⟩)}\n  | q'.succ =>\n    insert (LeakRemovalRange.witnessO m (q' + 1), LeakRemovalRange.witnessP m (q' + 1) ⟨0, ⋯⟩)\n      (insert (LeakRemovalRange.witnessP m (q' + 1) ⟨q', ⋯⟩, LeakRemovalRange.witnessW m (q' + 1) ⟨0, hm⟩)\n        (Finset.image\n          (fun (ℓ : Fin q') =>\n            (LeakRemovalRange.witnessP m (q' + 1) ⟨↑ℓ, ⋯⟩, LeakRemovalRange.witnessP m (q' + 1) ⟨↑ℓ + 1, ⋯⟩))\n          Finset.univ))",
+      "value_typed": "fun (m : ℕ) (hm : 1 ≤ m) (q : ℕ) =>\n  match q with\n  | 0 => {(LeakRemovalRange.witnessO m 0, LeakRemovalRange.witnessW m 0 ⟨0, hm⟩)}\n  | q'.succ =>\n    insert (LeakRemovalRange.witnessO m (q' + 1), LeakRemovalRange.witnessP m (q' + 1) ⟨0, ⋯⟩)\n      (insert (LeakRemovalRange.witnessP m (q' + 1) ⟨q', ⋯⟩, LeakRemovalRange.witnessW m (q' + 1) ⟨0, hm⟩)\n        (Finset.image\n          (fun (ℓ : Fin q') =>\n            (LeakRemovalRange.witnessP m (q' + 1) ⟨(↑ℓ : ℕ), ⋯⟩,\n              LeakRemovalRange.witnessP m (q' + 1) ⟨(↑ℓ : ℕ) + 1, ⋯⟩))\n          Finset.univ))"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessCrossEdges",
+      "type": "(m q : ℕ) → Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))",
+      "value": "fun (m q : ℕ) =>\n  have pairs := {p ∈ {i : Fin m | 0 < ↑i} ×ˢ Finset.univ | p.1 ≠ p.2};\n  Finset.image (fun (p : Fin m × Fin m) => (LeakRemovalRange.witnessW m q p.1, LeakRemovalRange.witnessW m q p.2))\n      pairs ∪\n    Finset.image (fun (p : Fin m × Fin m) => (LeakRemovalRange.witnessW m q p.1, LeakRemovalRange.witnessV m q p.2))\n      pairs",
+      "value_typed": "fun (m q : ℕ) =>\n  have pairs := {p ∈ {i : Fin m | 0 < (↑i : ℕ)} ×ˢ Finset.univ | p.1 ≠ p.2};\n  Finset.image (fun (p : Fin m × Fin m) => (LeakRemovalRange.witnessW m q p.1, LeakRemovalRange.witnessW m q p.2))\n      pairs ∪\n    Finset.image (fun (p : Fin m × Fin m) => (LeakRemovalRange.witnessW m q p.1, LeakRemovalRange.witnessV m q p.2))\n      pairs"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessFixedEdges",
+      "type": "(m : ℕ) → 1 ≤ m → LeakRemovalRange.WitnessVersion → (q : ℕ) → Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))",
+      "value": "fun (m : ℕ) (hm : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) =>\n  ({(LeakRemovalRange.witnessU m q, LeakRemovalRange.witnessO m q)} ∪ LeakRemovalRange.witnessChainEdges m hm q ∪\n              match ver with\n              | LeakRemovalRange.WitnessVersion.A => ∅\n              | LeakRemovalRange.WitnessVersion.B => {(LeakRemovalRange.witnessO m q, LeakRemovalRange.witnessU m q)}) ∪\n            Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessO m q, LeakRemovalRange.witnessW m q i))\n              {i : Fin m | 0 < ↑i} ∪\n          Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q i, LeakRemovalRange.witnessU m q))\n            Finset.univ ∪\n        Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q i, LeakRemovalRange.witnessV m q i))\n          Finset.univ ∪\n      Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessU m q)) Finset.univ ∪\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q ⟨0, hm⟩, LeakRemovalRange.witnessV m q i))\n      {i : Fin m | 0 < ↑i}",
+      "value_typed": "fun (m : ℕ) (hm : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) =>\n  ({(LeakRemovalRange.witnessU m q, LeakRemovalRange.witnessO m q)} ∪ LeakRemovalRange.witnessChainEdges m hm q ∪\n              match ver with\n              | LeakRemovalRange.WitnessVersion.A => ∅\n              | LeakRemovalRange.WitnessVersion.B => {(LeakRemovalRange.witnessO m q, LeakRemovalRange.witnessU m q)}) ∪\n            Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessO m q, LeakRemovalRange.witnessW m q i))\n              {i : Fin m | 0 < (↑i : ℕ)} ∪\n          Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q i, LeakRemovalRange.witnessU m q))\n            Finset.univ ∪\n        Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q i, LeakRemovalRange.witnessV m q i))\n          Finset.univ ∪\n      Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessU m q)) Finset.univ ∪\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessW m q ⟨0, hm⟩, LeakRemovalRange.witnessV m q i))\n      {i : Fin m | 0 < (↑i : ℕ)}"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessModel",
+      "type": "(m : ℕ) →\n  1 ≤ m →\n    LeakRemovalRange.WitnessVersion →\n      (q : ℕ) →\n        Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q)) →\n          Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q)) → LeakRemovalRange.LCM (2 * m + 2 + q)",
+      "value": "fun (m : ℕ) (hm : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ)\n    (omitOpt skipCross : Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))) =>\n  {\n    edges :=\n      LeakRemovalRange.witnessFixedEdges m hm ver q ∪ LeakRemovalRange.witnessOptEdges m ver q \\ omitOpt ∪\n        LeakRemovalRange.witnessCrossEdges m q \\ skipCross,\n    inputs :=\n      insert (LeakRemovalRange.witnessU m q) (Finset.image (LeakRemovalRange.witnessW m q) {i : Fin m | 0 < ↑i}),\n    output := LeakRemovalRange.witnessO m q, leak := LeakRemovalRange.witnessU m q }",
+      "value_typed": "fun (m : ℕ) (hm : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ)\n    (omitOpt skipCross : Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))) =>\n  {\n    edges :=\n      LeakRemovalRange.witnessFixedEdges m hm ver q ∪ LeakRemovalRange.witnessOptEdges m ver q \\ omitOpt ∪\n        LeakRemovalRange.witnessCrossEdges m q \\ skipCross,\n    inputs :=\n      insert (LeakRemovalRange.witnessU m q) (Finset.image (LeakRemovalRange.witnessW m q) {i : Fin m | 0 < (↑i : ℕ)}),\n    output := LeakRemovalRange.witnessO m q, leak := LeakRemovalRange.witnessU m q }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessO.eq_1",
+          "statement": "∀ (m q : ℕ), LeakRemovalRange.witnessO m q = ⟨1, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessO",
+      "type": "(m q : ℕ) → Fin (2 * m + 2 + q)",
+      "value": "fun (m q : ℕ) => ⟨1, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessOptEdges",
+      "type": "(m : ℕ) → LeakRemovalRange.WitnessVersion → (q : ℕ) → Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))",
+      "value": "fun (m : ℕ) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) =>\n  match ver with\n  | LeakRemovalRange.WitnessVersion.A =>\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessO m q)) Finset.univ\n  | LeakRemovalRange.WitnessVersion.B =>\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessO m q))\n      {i : Fin m | 0 < ↑i}",
+      "value_typed": "fun (m : ℕ) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) =>\n  match ver with\n  | LeakRemovalRange.WitnessVersion.A =>\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessO m q)) Finset.univ\n  | LeakRemovalRange.WitnessVersion.B =>\n    Finset.image (fun (i : Fin m) => (LeakRemovalRange.witnessV m q i, LeakRemovalRange.witnessO m q))\n      {i : Fin m | 0 < (↑i : ℕ)}"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessP.eq_1",
+          "statement": "∀ (m q : ℕ) (ℓ : Fin q), LeakRemovalRange.witnessP m q ℓ = ⟨2 * m + 2 + (↑ℓ : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessP",
+      "type": "(m q : ℕ) → Fin q → Fin (2 * m + 2 + q)",
+      "value": "fun (m q : ℕ) (ℓ : Fin q) => ⟨2 * m + 2 + ↑ℓ, ⋯⟩",
+      "value_typed": "fun (m q : ℕ) (ℓ : Fin q) => ⟨2 * m + 2 + (↑ℓ : ℕ), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessU.eq_1",
+          "statement": "∀ (m q : ℕ), LeakRemovalRange.witnessU m q = ⟨0, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessU",
+      "type": "(m q : ℕ) → Fin (2 * m + 2 + q)",
+      "value": "fun (m q : ℕ) => ⟨0, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessV.eq_1",
+          "statement": "∀ (m q : ℕ) (i : Fin m), LeakRemovalRange.witnessV m q i = ⟨2 * (↑i : ℕ) + 3, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessV",
+      "type": "(m q : ℕ) → Fin m → Fin (2 * m + 2 + q)",
+      "value": "fun (m q : ℕ) (i : Fin m) => ⟨2 * ↑i + 3, ⋯⟩",
+      "value_typed": "fun (m q : ℕ) (i : Fin m) => ⟨2 * (↑i : ℕ) + 3, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "LeakRemovalRange.witnessW.eq_1",
+          "statement": "∀ (m q : ℕ) (i : Fin m), LeakRemovalRange.witnessW m q i = ⟨2 * (↑i : ℕ) + 2, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "LeakRemovalRange.witnessW",
+      "type": "(m q : ℕ) → Fin m → Fin (2 * m + 2 + q)",
+      "value": "fun (m q : ℕ) (i : Fin m) => ⟨2 * ↑i + 2, ⋯⟩",
+      "value_typed": "fun (m q : ℕ) (i : Fin m) => ⟨2 * (↑i : ℕ) + 2, ⋯⟩"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LeakRemovalRange.defect",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.exact_defect_range_classification",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.excessSlots",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.leakMultiplicity",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.square_local_real_analytic_normal_form",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LeakRemovalRange.witness_family_exact_invariants",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LeakRemovalRange.exact_defect_range_classification",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (s d : ℕ), ((∃ (n : ℕ) (M : LeakRemovalRange.LCM n), LeakRemovalRange.IsValidLCM M ∧ LeakRemovalRange.IsGenLocallyIdentifiable M ∧ M.inputs.card = m ∧ M.output ∉ M.inputs ∧ LeakRemovalRange.excessSlots M = s ∧ LeakRemovalRange.defect M = d) ↔ m - 1 - s ≤ d ∧ d ≤ m) ∧ (m - 1 - s ≤ d ∧ d ≤ m → ∃ (n : ℕ) (M : LeakRemovalRange.LCM n), LeakRemovalRange.IsValidLCM M ∧ LeakRemovalRange.IsGenLocallyIdentifiable M ∧ M.inputs.card = m ∧ M.output ∉ M.inputs ∧ M.leak ∈ M.inputs ∧ LeakRemovalRange.excessSlots M = s ∧ LeakRemovalRange.defect M = d ∧ LeakRemovalRange.leakMultiplicity M = d)",
+      "statement_sha256": "cd9b00e9f68b102c282b6b1839d32459a6bd23bf1e677cf6fec62951b47cd516"
+    },
+    {
+      "name": "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+      "statement": "∀ (m : ℕ) (hm : 1 ≤ m),\n  (∀ {n : ℕ} (M : LeakRemovalRange.LCM n), LeakRemovalRange.IsValidLCM M → LeakRemovalRange.IsGenLocallyIdentifiable M → M.inputs.card = m → M.output ∉ M.inputs → LeakRemovalRange.excessSlots M = 0 → LeakRemovalRange.defect M = m - 1 ∨ LeakRemovalRange.defect M = m) ∧\n    (have MA := LeakRemovalRange.witnessModel m hm LeakRemovalRange.WitnessVersion.A 0 ∅ ∅;\n      have MB := LeakRemovalRange.witnessModel m hm LeakRemovalRange.WitnessVersion.B 0 ∅ ∅;\n      LeakRemovalRange.IsValidLCM MA ∧ LeakRemovalRange.IsValidLCM MB ∧ LeakRemovalRange.IsGenLocallyIdentifiable MA ∧ LeakRemovalRange.IsGenLocallyIdentifiable MB ∧ MA.inputs = MB.inputs ∧ MA.output = MB.output ∧ MA.leak = MB.leak ∧ MA.inputs.card = m ∧ MA.output ∉ MA.inputs ∧ MA.leak ∈ MA.inputs ∧ (LeakRemovalRange.witnessV m 0 ⟨0, hm⟩, LeakRemovalRange.witnessO m 0) ∈ MA.edges ∧ (LeakRemovalRange.witnessO m 0, LeakRemovalRange.witnessU m 0) ∉ MA.edges ∧ MB.edges = insert (LeakRemovalRange.witnessO m 0, LeakRemovalRange.witnessU m 0) (MA.edges.erase (LeakRemovalRange.witnessV m 0 ⟨0, hm⟩, LeakRemovalRange.witnessO m 0)) ∧ LeakRemovalRange.excessSlots MA = 0 ∧ LeakRemovalRange.defect MA = m ∧ LeakRemovalRange.leakMultiplicity MA = m ∧ LeakRemovalRange.excessSlots MB = 0 ∧ LeakRemovalRange.defect MB = m - 1 ∧ LeakRemovalRange.leakMultiplicity MB = m - 1) ∧\n      have MA2 := LeakRemovalRange.witnessModel 2 ⋯ LeakRemovalRange.WitnessVersion.A 0 ∅ ∅;\n      have MB2 := LeakRemovalRange.witnessModel 2 ⋯ LeakRemovalRange.WitnessVersion.B 0 ∅ ∅;\n      LeakRemovalRange.paramCount MA2 = 15 ∧ LeakRemovalRange.paramCount MB2 = 15 ∧ MA2.edges.card = 14 ∧ MB2.edges.card = 14 ∧ LeakRemovalRange.leaklessGenericRank MB2 = 13 ∧ LeakRemovalRange.leaklessGenericRank MA2 = 12",
+      "statement_sha256": "4e59e615fc756a500ff39b399e6e259fcacf6556021703450e7b7d4fd5f11f73"
+    },
+    {
+      "name": "LeakRemovalRange.square_local_real_analytic_normal_form",
+      "statement": "∀ {n : ℕ} (M : LeakRemovalRange.LCM n),\n  LeakRemovalRange.IsValidLCM M →\n    LeakRemovalRange.IsGenLocallyIdentifiable M →\n      LeakRemovalRange.excessSlots M = 0 →\n        LeakRemovalRange.leakMultiplicity M = LeakRemovalRange.defect M →\n          ∃ (U : Set (↥M.edges → ℝ)),\n            IsOpen U ∧\n              U ⊆ LeakRemovalRange.PosOrthant ↥M.edges ∧\n                LeakRemovalRange.PosOrthant ↥M.edges ⊆ closure U ∧\n                  ∀ k₀ ∈ U,\n                    have p₀ := Option.elim' 0 k₀;\n                    let r := M.edges.card - LeakRemovalRange.defect M;\n                    let d := LeakRemovalRange.defect M;\n                    ∃ (Φ : OpenPartialHomeomorph (Option ↥M.edges → ℝ) ((Fin r → ℝ) × ℝ × (Fin d → ℝ))) (Ψ : OpenPartialHomeomorph (↥(LeakRemovalRange.parentSlots M) → ℝ) ((Fin r → ℝ) × ℝ × (Fin d → ℝ))), LeakRemovalRange.IsAnalyticChartAt Φ p₀ ∧ LeakRemovalRange.IsAnalyticChartAt Ψ (LeakRemovalRange.parentMapReal M p₀) ∧ (∀ᶠ (z : (Fin r → ℝ) × ℝ × (Fin d → ℝ)) in nhds 0, ↑Ψ (LeakRemovalRange.parentMapReal M (↑Φ.symm z)) = LeakRemovalRange.squareNormalForm r d z) ∧ ∀ᶠ (q : Option ↥M.edges → ℝ) in nhds p₀, (↑Φ q).2.1 = 0 ↔ q none = 0",
+      "statement_sha256": "3b58997dc5555b42a4381be21b6ac22d66c035f2dc05f8e5b56e1ccf6b9e0af2",
+      "statement_typed": "∀ {n : ℕ} (M : LeakRemovalRange.LCM n),\n  LeakRemovalRange.IsValidLCM M →\n    LeakRemovalRange.IsGenLocallyIdentifiable M →\n      LeakRemovalRange.excessSlots M = 0 →\n        LeakRemovalRange.leakMultiplicity M = LeakRemovalRange.defect M →\n          ∃ (U : Set (↥M.edges → ℝ)),\n            IsOpen U ∧\n              U ⊆ LeakRemovalRange.PosOrthant ↥M.edges ∧\n                LeakRemovalRange.PosOrthant ↥M.edges ⊆ closure U ∧\n                  ∀ k₀ ∈ U,\n                    have p₀ := Option.elim' 0 k₀;\n                    let r := M.edges.card - LeakRemovalRange.defect M;\n                    let d := LeakRemovalRange.defect M;\n                    ∃ (Φ : OpenPartialHomeomorph (Option ↥M.edges → ℝ) ((Fin r → ℝ) × ℝ × (Fin d → ℝ))) (Ψ : OpenPartialHomeomorph (↥(LeakRemovalRange.parentSlots M) → ℝ) ((Fin r → ℝ) × ℝ × (Fin d → ℝ))), LeakRemovalRange.IsAnalyticChartAt Φ p₀ ∧ LeakRemovalRange.IsAnalyticChartAt Ψ (LeakRemovalRange.parentMapReal M p₀) ∧ (∀ᶠ (z : (Fin r → ℝ) × ℝ × (Fin d → ℝ)) in nhds 0, (↑Ψ : (↥(LeakRemovalRange.parentSlots M) → ℝ) → (Fin r → ℝ) × ℝ × (Fin d → ℝ)) (LeakRemovalRange.parentMapReal M ((↑Φ.symm : (Fin r → ℝ) × ℝ × (Fin d → ℝ) → Option ↥M.edges → ℝ) z)) = LeakRemovalRange.squareNormalForm r d z) ∧ ∀ᶠ (q : Option ↥M.edges → ℝ) in nhds p₀, ((↑Φ : (Option ↥M.edges → ℝ) → (Fin r → ℝ) × ℝ × (Fin d → ℝ)) q).2.1 = 0 ↔ q none = 0"
+    },
+    {
+      "name": "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+      "statement": "∀ {n : ℕ} (M : LeakRemovalRange.LCM n), LeakRemovalRange.IsValidLCM M → LeakRemovalRange.IsGenLocallyIdentifiable M → LeakRemovalRange.defect M ≤ LeakRemovalRange.leakMultiplicity M ∧ M.inputs.card - 1 - LeakRemovalRange.excessSlots M ≤ LeakRemovalRange.defect M ∧ (LeakRemovalRange.defect M ≤ M.inputs.card - if M.output ∈ M.inputs then 1 else 0) ∧ IsOpen {r : Option ↥M.edges → ℝ | r ∈ LeakRemovalRange.PosOrthant (Option ↥M.edges) ∧ (LeakRemovalRange.parentJacobianReal M r).rank = LeakRemovalRange.parentGenericRank M} ∧ LeakRemovalRange.PosOrthant (Option ↥M.edges) ⊆ closure {r : Option ↥M.edges → ℝ | r ∈ LeakRemovalRange.PosOrthant (Option ↥M.edges) ∧ (LeakRemovalRange.parentJacobianReal M r).rank = LeakRemovalRange.parentGenericRank M} ∧ IsOpen {k : ↥M.edges → ℝ | k ∈ LeakRemovalRange.PosOrthant ↥M.edges ∧ (LeakRemovalRange.leaklessJacobianReal M k).rank = LeakRemovalRange.leaklessGenericRank M} ∧ LeakRemovalRange.PosOrthant ↥M.edges ⊆ closure {k : ↥M.edges → ℝ | k ∈ LeakRemovalRange.PosOrthant ↥M.edges ∧ (LeakRemovalRange.leaklessJacobianReal M k).rank = LeakRemovalRange.leaklessGenericRank M} ∧ ∀ k₀ ∈ LeakRemovalRange.PosOrthant ↥M.edges, (LeakRemovalRange.leaklessJacobianReal M k₀).rank = LeakRemovalRange.leaklessGenericRank M → ∃ (Φ : OpenPartialHomeomorph (↥M.edges → ℝ) ((Fin (LeakRemovalRange.leaklessGenericRank M) → ℝ) × (Fin (LeakRemovalRange.defect M) → ℝ))), LeakRemovalRange.IsAnalyticChartAt Φ k₀ ∧ ∀ᶠ (k : ↥M.edges → ℝ) in nhds k₀, LeakRemovalRange.leaklessMapReal M k = LeakRemovalRange.leaklessMapReal M k₀ ↔ (↑Φ k).1 = 0",
+      "statement_sha256": "90008e9b4d783a5afb09b060662a7e502e3cd45dee0c1a8114d7e072299083bf",
+      "statement_typed": "∀ {n : ℕ} (M : LeakRemovalRange.LCM n), LeakRemovalRange.IsValidLCM M → LeakRemovalRange.IsGenLocallyIdentifiable M → LeakRemovalRange.defect M ≤ LeakRemovalRange.leakMultiplicity M ∧ M.inputs.card - 1 - LeakRemovalRange.excessSlots M ≤ LeakRemovalRange.defect M ∧ (LeakRemovalRange.defect M ≤ M.inputs.card - if M.output ∈ M.inputs then 1 else 0) ∧ IsOpen {r : Option ↥M.edges → ℝ | r ∈ LeakRemovalRange.PosOrthant (Option ↥M.edges) ∧ (LeakRemovalRange.parentJacobianReal M r).rank = LeakRemovalRange.parentGenericRank M} ∧ LeakRemovalRange.PosOrthant (Option ↥M.edges) ⊆ closure {r : Option ↥M.edges → ℝ | r ∈ LeakRemovalRange.PosOrthant (Option ↥M.edges) ∧ (LeakRemovalRange.parentJacobianReal M r).rank = LeakRemovalRange.parentGenericRank M} ∧ IsOpen {k : ↥M.edges → ℝ | k ∈ LeakRemovalRange.PosOrthant ↥M.edges ∧ (LeakRemovalRange.leaklessJacobianReal M k).rank = LeakRemovalRange.leaklessGenericRank M} ∧ LeakRemovalRange.PosOrthant ↥M.edges ⊆ closure {k : ↥M.edges → ℝ | k ∈ LeakRemovalRange.PosOrthant ↥M.edges ∧ (LeakRemovalRange.leaklessJacobianReal M k).rank = LeakRemovalRange.leaklessGenericRank M} ∧ ∀ k₀ ∈ LeakRemovalRange.PosOrthant ↥M.edges, (LeakRemovalRange.leaklessJacobianReal M k₀).rank = LeakRemovalRange.leaklessGenericRank M → ∃ (Φ : OpenPartialHomeomorph (↥M.edges → ℝ) ((Fin (LeakRemovalRange.leaklessGenericRank M) → ℝ) × (Fin (LeakRemovalRange.defect M) → ℝ))), LeakRemovalRange.IsAnalyticChartAt Φ k₀ ∧ ∀ᶠ (k : ↥M.edges → ℝ) in nhds k₀, LeakRemovalRange.leaklessMapReal M k = LeakRemovalRange.leaklessMapReal M k₀ ↔ ((↑Φ : (↥M.edges → ℝ) → (Fin (LeakRemovalRange.leaklessGenericRank M) → ℝ) × (Fin (LeakRemovalRange.defect M) → ℝ)) k).1 = 0"
+    },
+    {
+      "name": "LeakRemovalRange.witness_family_exact_invariants",
+      "statement": "∀ (m : ℕ) (hm : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) (omitOpt skipCross : Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))) (homit : omitOpt ⊆ LeakRemovalRange.witnessOptEdges m ver q),\n  skipCross ⊆ LeakRemovalRange.witnessCrossEdges m q →\n    have M := LeakRemovalRange.witnessModel m hm ver q omitOpt skipCross;\n    LeakRemovalRange.IsValidLCM M ∧\n      M.inputs.card = m ∧\n        M.output ∉ M.inputs ∧\n          M.leak ∈ M.inputs ∧\n            LeakRemovalRange.IsGenLocallyIdentifiable M ∧\n              LeakRemovalRange.excessSlots M = m * q + omitOpt.card + skipCross.card ∧\n                (LeakRemovalRange.defect M =\n                    match ver, homit with\n                    | LeakRemovalRange.WitnessVersion.A, homit => m - omitOpt.card\n                    | LeakRemovalRange.WitnessVersion.B, homit => m - 1 - omitOpt.card) ∧\n                  LeakRemovalRange.leakMultiplicity M = LeakRemovalRange.defect M",
+      "statement_sha256": "25c3d2baac4f1bbc0a44da753d48b663e449c9fa206806c1b9f5fd7658e992f1"
+    }
+  ]
+}

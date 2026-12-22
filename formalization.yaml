@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact range of local identifiability loss after removing the sole leak from strongly connected, generically locally identifiable linear compartmental models with one separate output"
+  description: "For strongly connected, loopless, generically locally identifiable linear compartmental models with m >= 1 inputs, one output O, one leak, and s excess coefficient slots over rates, this Lean 4 formalization proves all 5 compared theorems unconditionally. The universal bounds establish max(0, m - 1 - s) <= d <= nu and d <= m - 1_{O in I} for the leak-removal defect d and leak multiplicity nu, with open-dense rank loci and d-dimensional local real-analytic fibers. Beyond Gogishvili's 3-compartment refutation (arXiv:2406.16132) of Gross et al. Conjecture 4.5 (Chan et al. Conjecture 2.15, arXiv:2102.04417), an explicit parametrized witness family proves that for O not in I the attainable defects are exactly the integers in [max(0, m - 1 - s), m] with nu = d, including a 6-vertex 2-input single-edge swap switching square-model defect between 1 and 2 and a local real-analytic normal form (x, tau, tau*y) at s = 0. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.DS", "math.AG", "q-bio.QM"]
+  msc2020: ["93B30", "34A30", "92C45"]
+
+sources:
+  - title: "Exact range of local identifiability loss after removing the sole leak from strongly connected, generically locally identifiable linear compartmental models with one separate output"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research finding. All 5 of 5 compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Identifiability of Linear Compartmental Models: The Impact of Removing Leaks and Edges"
+    authors:
+      - "Patrick Chan"
+      - "Katherine Johnston"
+      - "Anne Shiu"
+      - "Aleksandra Sobieska"
+      - "Clare Spinner"
+    id: "arxiv:2102.04417"
+    type: paper
+    location: "https://arxiv.org/abs/2102.04417"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv:2102.04417v2, p. 7): restates Gross, Harrington, Meshkat, and Shiu's Conjecture 4.5 as Conjecture 2.15 (Remove leak) and studies the singular-locus equation for square-Jacobian single-input single-output models."
+  - title: "Linear compartmental models: input-output equations and operations that preserve identifiability"
+    authors:
+      - "Elizabeth Gross"
+      - "Heather A. Harrington"
+      - "Nicolette Meshkat"
+      - "Anne Shiu"
+    id: "arxiv:1808.00335"
+    type: paper
+    location: "https://arxiv.org/abs/1808.00335"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv:1808.00335v2 / SIAM J. Appl. Math. 2019): poses Conjecture 4.5 asserting that removing a single leak from a strongly connected generically locally identifiable linear compartmental model preserves generic local identifiability."
+  - title: "Database for identifiability properties of linear compartmental models"
+    authors:
+      - "Natali Gogishvili"
+    id: "arxiv:2406.16132"
+    type: paper
+    location: "https://arxiv.org/abs/2406.16132"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv:2406.16132v1, 2024, Section 5): disproves Conjecture 4.5 / Conjecture 2.15 via five minimal 3-compartment, 2-input counterexamples; the present result credits that refutation and establishes the exact general defect-range classification [max(0, m - 1 - s), m]."
+  - title: "Identifiability of Linear Compartmental Models: The Effect of Moving Inputs, Outputs, and Leaks"
+    id: "arXiv:1910.13549"
+    type: paper
+    location: "https://arxiv.org/abs/1910.13549"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch (arXiv:1910.13549v2): proves leak deletion preserves identifiability for certain catenary, cycle, and mammillary families."
+  - title: "Identifiability of linear compartmental tree models and a general formula for input-output equations"
+    authors:
+      - "Cashous Bortner"
+      - "Elizabeth Gross"
+      - "Nicolette Meshkat"
+      - "Anne Shiu"
+      - "Seth Sullivant"
+    id: "arxiv:2106.08487"
+    type: paper
+    location: "https://arxiv.org/abs/2106.08487"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (arXiv:2106.08487v2, 2022): Corollary 3.4 counts the non-constant input-output coefficients of a strongly connected model with one input and one output; with one leak this is the case m = 1 of the slot count used here."
+  - title: "Identifiable paths and cycles in linear compartmental models"
+    id: "arXiv:2010.07203"
+    type: paper
+    location: "https://arxiv.org/abs/2010.07203"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch (arXiv:2010.07203v2): studies identifiable path and cycle models under leak removal."
+  - title: "Structural Identifiability of Compartmental Models: Recent Progress and Future Directions"
+    id: "arXiv:2507.04496"
+    type: paper
+    location: "https://arxiv.org/abs/2507.04496"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch (arXiv:2507.04496v1): 2025 survey by Meshkat and Shiu summarizing structural identifiability of linear compartmental models."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization proving 5 of 5 compared theorems in comparator.json unconditionally (zero external Lean barriers; LeakRemovalRange/Verify.lean checks axioms on 330 explicitly listed declarations from the LeakRemovalRange library, including all 5 compared theorems and 325 supporting theorems covering the independent-Y intermediate map and local real-analytic recovery; LeakRemovalRange/Sanity.lean provides 5 hypothesis-satisfiability witnesses and 31 positive and 39 negative tests covering all 40 project-local specification definitions; Solution.lean and the proved library use zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 5 intentional Palomar Comparator sorry placeholders)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None. All 5 of 5 compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment examines all 5 compared formal theorem statements, all 40 project-local specification definitions in Challenge.lean, and the Sanity.lean tests (5 hypothesis-satisfiability witnesses plus 31 positive and 39 negative tests covering every definition), mapping and comparing the formal statements against the companion informal mathematical statements in LeakRemovalRange/fidelity.json. Mechanically, the Lean 4.35.0 kernel (lake build and LeakRemovalRange/Verify.lean checking 330 explicitly listed declarations from the LeakRemovalRange library, including all 5 compared theorems) verifies zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LeakRemovalRange"
+  theorems:
+    - name: "universal_bounds_and_leak_multiplicity"
+      informal: "For every strongly connected, loopless, generically locally identifiable linear compartmental model with m >= 1 inputs, one output O, one leak, and s excess slots, the leak-removal defect d and leak multiplicity nu satisfy d <= nu, max(0, m - 1 - s) <= d, and d <= m - 1_{O in I}; the positive-orthant maximum-rank loci are open and dense, and every generic positive edge-rate point has a d-dimensional local real-analytic fiber."
+    - name: "witness_family_exact_invariants"
+      informal: "For every m >= 1, version A or B, subdivision length q >= 0, optional-edge omission subset omitOpt of size t, and cross-edge omission subset skipCross of size c, witnessModel m hm ver q omitOpt skipCross on 2m + 2 + q vertices is valid (m inputs, separate output O, sole leak at input U), generically locally identifiable, and has excess s = m*q + t + c and nu = d = m - t (version A) or nu = d = m - 1 - t (version B)."
+    - name: "exact_defect_range_classification"
+      informal: "For every m >= 1, s >= 0, and d >= 0, a strongly connected generically locally identifiable linear compartmental model with m inputs, separate output (O not in I), one leak, excess s, and leak-removal defect d exists if and only if max(0, m - 1 - s) <= d <= m; moreover, every integer in this range is realized with nu = d and the sole leak at an input."
+    - name: "square_dichotomy_and_six_vertex_pair"
+      informal: "Every strongly connected generically locally identifiable square (s = 0) model with m >= 1 inputs and separate output has d = m - 1 or d = m; both values occur on 2m + 2 vertices with identical inputs, output, and leak differing by replacing V_1 -> O with O -> U, and at m = 2 both 6-vertex parents have 15 rates and 14 surviving edge rates with leakless generic ranks 13 (version B) and 12 (version A)."
+    - name: "square_local_real_analytic_normal_form"
+      informal: "For every strongly connected generically locally identifiable square (s = 0) model with nu = d, on an open dense subset of the positive leak hyperplane (k > 0, h = 0), centered real-analytic local coordinate charts put the parent coefficient map in the form (x, tau, y) |-> (x, tau, tau * y) on R^{p - 1 - d} x R x R^d with {tau = 0} coinciding locally with {h = 0}."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Elizabeth Gross, Heather A. Harrington, Nicolette Meshkat, Anne Shiu, Patrick Chan, Katherine Johnston, Aleksandra Sobieska, Clare Spinner, and Natali Gogishvili."

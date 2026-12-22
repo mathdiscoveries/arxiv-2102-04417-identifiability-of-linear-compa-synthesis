@@ -1,0 +1,27 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact range of local identifiability loss after removing the sole leak from strongly connected, generically locally identifiable linear compartmental models with one separate output",
+  "description": "Lean 4 formalization (arxiv-2102-04417-identifiability-of-linear-compa-synthesis). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

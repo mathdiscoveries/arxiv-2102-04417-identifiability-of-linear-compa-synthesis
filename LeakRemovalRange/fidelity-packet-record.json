@@ -1,0 +1,90 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "e648558d31d1c7f2f6db37d24fa10f41bae33df8a94176e78bf2e14a61a3f0f1",
+    "lake-manifest.json": "be2b0e41eee241004828a8ce74a40a58efb490f3d21487f901164c29f72ef9ca",
+    "lakefile.toml": "b9ac5dc7e3ddc5f5e37014c02af55ef11f2dc580ff6b9246ba1e1ca577360962",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "a3df70ff96752601f763a8f386e7b449c202d3107b29ca3344d8012e47e4c7c7",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "LeakRemovalRange.defect",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.exact_defect_range_classification",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.excessSlots",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.leakMultiplicity",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LeakRemovalRange.square_dichotomy_and_six_vertex_pair",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.square_local_real_analytic_normal_form",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.universal_bounds_and_leak_multiplicity",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LeakRemovalRange.witness_family_exact_invariants",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "LeakRemovalRange.exact_defect_range_classification": "∃ (m : ℕ) (_ : 1 ≤ m) (s : ℕ) (d : ℕ), True",
+      "LeakRemovalRange.square_dichotomy_and_six_vertex_pair": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "LeakRemovalRange.square_local_real_analytic_normal_form": "∃ (n : ℕ) (M : LeakRemovalRange.LCM n) (_ : LeakRemovalRange.IsValidLCM M) (_ : LeakRemovalRange.IsGenLocallyIdentifiable M) (_ : LeakRemovalRange.excessSlots M = 0) (_ : LeakRemovalRange.leakMultiplicity M = LeakRemovalRange.defect M), True",
+      "LeakRemovalRange.universal_bounds_and_leak_multiplicity": "∃ (n : ℕ) (M : LeakRemovalRange.LCM n) (_ : LeakRemovalRange.IsValidLCM M) (_ : LeakRemovalRange.IsGenLocallyIdentifiable M), True",
+      "LeakRemovalRange.witness_family_exact_invariants": "∃ (m : ℕ) (_ : 1 ≤ m) (ver : LeakRemovalRange.WitnessVersion) (q : ℕ) (omitOpt : Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))) (skipCross : Finset (Fin (2 * m + 2 + q) × Fin (2 * m + 2 + q))) (_ : omitOpt ⊆ LeakRemovalRange.witnessOptEdges m ver q) (_ : skipCross ⊆ LeakRemovalRange.witnessCrossEdges m q), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "LeakRemovalRange.exact_defect_range_classification": "cd9b00e9f68b102c282b6b1839d32459a6bd23bf1e677cf6fec62951b47cd516",
+      "LeakRemovalRange.square_dichotomy_and_six_vertex_pair": "4e59e615fc756a500ff39b399e6e259fcacf6556021703450e7b7d4fd5f11f73",
+      "LeakRemovalRange.square_local_real_analytic_normal_form": "3b58997dc5555b42a4381be21b6ac22d66c035f2dc05f8e5b56e1ccf6b9e0af2",
+      "LeakRemovalRange.universal_bounds_and_leak_multiplicity": "90008e9b4d783a5afb09b060662a7e502e3cd45dee0c1a8114d7e072299083bf",
+      "LeakRemovalRange.witness_family_exact_invariants": "25c3d2baac4f1bbc0a44da753d48b663e449c9fa206806c1b9f5fd7658e992f1"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "LeakRemovalRange"
+}
