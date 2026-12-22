@@ -12,8 +12,13 @@ import Mathlib.LinearAlgebra.Matrix.Block
 /-!
 # Independent-`Y` intermediate map, augmented Jacobian identification, and local analytic recovery
 
-Formalizes the intermediate coordinate system and local real-analytic reconstruction of
-`sources/proof.md` §§4–5 for the witness family `M = witnessModel m hm ver q omitOpt skipCross`:
+Formalizes the intermediate coordinate system of `sources/proof.md` §§4–5 for the witness family
+`M = witnessModel m hm ver q omitOpt skipCross`, and proves local real-analytic recovery by a rank
+argument: a square minor of the intermediate Jacobian is nonzero at the rational base point
+`interBase`, so it is a nonzero polynomial whose nonvanishing set is open and dense, and
+`exists_analytic_left_inverse` turns full column rank at each such point into a real-analytic local
+left inverse. The explicit reconstruction in `sources/proof.md` §§4–5 (labelling simple roots and
+separating partial fractions) is the companion informal proof and is not formalized here.
 
 1. **Intermediate map (`interSlotPoly`, `interMapReal`):** defines the coefficient map of equation
    `(2)` together with `N_U = a Q` in the independent variables `(a, h, g?, ρ_ℓ, f_i, B_i, C_i,
@@ -30,8 +35,10 @@ Formalizes the intermediate coordinate system and local real-analytic reconstruc
    derivative columns, and `det (coordJac r) = (-1)^m * h^k * ∏_{i ∈ witOptSet} (r_i / a)`.
 4. **Basis identification with `witK0` (`witK0_eq_augInterJac_mul_witCoordTrans`,
    `augInterJac_base_mulVec_inj`, `interJac_base_mulVec_inj`):** at the rational base point
-   `witBase 0` (`h = 0, Y = 0`), column `(V_i, O)` (`i ∈ witOptSet`) of `witK0` equals `(2i + 2)`
-   times the independent-`Y_i` column of `augInterJac`, yielding `augInterJac * witCoordTrans = witK0`
+   `witBase 0` (`h = 0, Y = 0`), the `W_i → V_i` rate column `witREdge i` of `witK0` equals
+   `(2i + 2)` times the independent-`Y_i` column of `augInterJac`, for each `i ∈ witOptSet` (the
+   branches whose optional `V_i → O` edge is present, which decides which `r_i` columns are
+   replaced), yielding `augInterJac * witCoordTrans = witK0`
    with square `witCoordTrans`. Triviality of `ker witK0` immediately yields injectivity of both
    the augmented differential (with cross columns) and the intermediate differential alone.
 5. **Generic differential injectivity and local real-analytic recovery
