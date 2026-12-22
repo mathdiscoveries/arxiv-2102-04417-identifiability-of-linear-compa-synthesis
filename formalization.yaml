@@ -18,12 +18,12 @@ sources:
   - title: "Exact range of local identifiability loss after removing the sole leak from strongly connected, generically locally identifiable linear compartmental models with one separate output"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis"
+    id: "https://doi.org/10.5281/zenodo.25514496"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25514496"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research finding. All 5 of 5 compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research finding. All 5 of 5 compared theorems are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2102-04417-identifiability-of-linear-compa-synthesis."
   - title: "Identifiability of Linear Compartmental Models: The Impact of Removing Leaks and Edges"
     authors:
       - "Patrick Chan"
