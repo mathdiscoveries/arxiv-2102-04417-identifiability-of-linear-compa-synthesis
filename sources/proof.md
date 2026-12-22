@@ -322,9 +322,15 @@ invertible derivatives. Thus \(K\) can replace \(w\) locally.
 Subtracting the central value of \(K\) in the source and its product
 with \(\tau\) in the target gives the asserted centered form.
 
-## Finite checks
+## Finite-check method
 
-The accompanying verifier constructs the compartmental matrices directly.
+This section describes the finite-check method used during development.
+The verifier script and its run records are not part of this package.
+The shipped Lean checks (the `Verify.lean` axiom queries and the
+`Sanity.lean` tests) do not reproduce these computations, and no proof
+in Sections 1–6 depends on them.
+
+The method constructs the compartmental matrices directly.
 It computes the characteristic polynomial and adjugate by the
 Faddeev–LeVerrier recurrence. In fact, comparing coefficients in
 \((z\,\mathrm{Id}-A)\operatorname{adj}(z\,\mathrm{Id}-A)=D(z)\mathrm{Id}\)
@@ -335,7 +341,7 @@ gives successive matrices \(S_0=\mathrm{Id}\),
 gives \(d_j=-\operatorname{tr}(AS_{j-1})/j\). Each rate occurs in
 just one column, so unit differences differentiate the coefficients
 exactly and the Jacobian is \(J_0+hJ_1\) at fixed edge rates.
-The verifier checks ranks at \(h=1,0\) and after discarding the leak
+The method checks ranks at \(h=1,0\) and after discarding the leak
 column at zero. It also checks
 \[
  \operatorname{rank}
@@ -347,5 +353,5 @@ rank means \(J_1\) maps the kernel injectively to the cokernel.
 In bases reducing \(J_0\) to an identity block and zeros, this gives
 a nonsingular \(d\)-row minor on the remaining slope block. Appending
 the identity block gives order exactly \(d\), so some original full
-minor has that order by multilinearity. These are finite checks only.
-Sections 1–6 prove the result for all sizes.
+minor has that order by multilinearity. These are finite consistency
+checks only. Sections 1–6 prove the result for all sizes.

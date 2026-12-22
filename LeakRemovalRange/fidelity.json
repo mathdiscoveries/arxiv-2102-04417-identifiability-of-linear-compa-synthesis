@@ -8,7 +8,7 @@
     "specification_definitions": 53,
     "compared_theorems": 5,
     "supporting": 325,
-    "note": "Verify.lean has 330 distinct standalone #print axioms queries, covering the five compared theorems and 325 other queried declarations. Helpers such as exists_eigenpair_continuation lack separate reports. The comparator also checks 53 definitions. The packet lists 40 domain definitions. Only C1–C5 in the informal claim ledger enter the claim count."
+    "note": "Verify.lean has 330 distinct standalone #print axioms queries, covering the five compared theorems and 325 other queried declarations. Helpers such as exists_eigenpair_continuation lack separate reports. The local specification audit recorded in receipt.json (spec_comparator_definitions_checked) also compares 53 definitions between Challenge.lean and the library. That count is outside the Palomar submission scope: comparator.json selects only the five compared theorems. The packet lists 40 domain definitions. Only C1–C5 in the informal claim ledger enter the claim count."
   },
   "claims": [
     {

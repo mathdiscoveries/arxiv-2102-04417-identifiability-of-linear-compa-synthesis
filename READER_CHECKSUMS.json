@@ -12,16 +12,16 @@
     },
     {
       "path": "LeakRemovalRange/fidelity.json",
-      "source_sha256": "5c501001ad17c413e37c93f6a969744fcf28a54ba7da34450a8185e5cd899522",
+      "source_sha256": "e79fc47ed5c4da0e40aa43a753a237b004b0b062e7f009b1eb39a485149e8dd5",
       "source_lines": 551,
-      "reader_sha256": "2f042af9e2562cae80264bc312415a85035f2552009a87efc40888396c212ff4",
+      "reader_sha256": "54314ae0e8d75b24de60cfedc521292415b229c0cc4c0323e5216bf382e75939",
       "reader_lines": 519,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "LeakRemovalRange/receipt.json",
-      "source_sha256": "b674e61f465b063ea2d3395f660101f524f0ec0bbab75bb1e976868547172cc9",
-      "source_lines": 4311,
+      "source_sha256": "196894cde32ac1601c76414a521429072fc7405503a6b0c529e08bfb482b7185",
+      "source_lines": 4313,
       "reader_sha256": "ff8aa5b1366091208e4a28213e79ca243b891ac6a011f82e02bd9fc8962a4070",
       "reader_lines": 3883,
       "summary": "standalone reader metadata export"
