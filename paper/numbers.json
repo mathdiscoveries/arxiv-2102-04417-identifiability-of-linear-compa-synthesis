@@ -1,0 +1,1060 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "grid_1_1_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_1_1_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_1_2_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_1_2_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_1_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_1_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_1_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_2_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_2_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_2_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_3_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_4_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_2_4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_1_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_1_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_1_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_2_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_2_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_2_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_2_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_3_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_4_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_4_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_5_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_5_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_5_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_6_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_6_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_3_6_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_rank_patterns",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slot_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_opt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_cross_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_p_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_opt_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_cross_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_p_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_opt_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_cross_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_p_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_opt_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_cross_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_p_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_bounds_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_bounds_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_bounds_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_bounds_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "known_bounds_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_edges",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_leakless",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_zero_root",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_leak_differs_only_in_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_constant",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "square_m_max",
+      "note": "input_param: largest square m checked",
+      "raw": "4"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "known_rows": "$\\Gamma$ & $0,1$ & 1 & 0 & 6 & 1 & 1 \\\\\n$\\Gamma$ & $0,1$ & 2 & 0 & 6 & 0 & 1 \\\\\n$\\Gamma$ & $0,2$ & 2 & 0 & 6 & 0 & 1 \\\\\n$K_3$ & $0,1$ & 0 & 1 & 7 & 0 & 1 \\\\\n$K_3$ & $0,1$ & 2 & 0 & 7 & 0 & 1 \\\\",
+    "square_rows": "1 & 4 & 7 & 5 & 1 & 6 & 0 \\\\\n2 & 6 & 15 & 12 & 2 & 13 & 1 \\\\\n3 & 8 & 27 & 23 & 3 & 24 & 2 \\\\\n4 & 10 & 43 & 38 & 4 & 39 & 3 \\\\"
+  },
+  "values": {
+    "checks_total": {
+      "auxiliary": false,
+      "key": "checks_total",
+      "note": "Witness instances checked exactly",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "example_b": {
+      "auxiliary": false,
+      "key": "example_b",
+      "note": "Second rate vector, b",
+      "ratio": null,
+      "raw": "5/3",
+      "tex": "5/3",
+      "word": null
+    },
+    "example_const_1": {
+      "auxiliary": false,
+      "key": "example_const_1",
+      "note": "D(0), h = 1, first",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "example_const_2": {
+      "auxiliary": false,
+      "key": "example_const_2",
+      "note": "D(0), h = 1, second",
+      "ratio": null,
+      "raw": "16/3",
+      "tex": "16/3",
+      "word": null
+    },
+    "example_den_1": {
+      "auxiliary": false,
+      "key": "example_den_1",
+      "note": "Leakless D, coefficient of z^3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "example_den_2": {
+      "auxiliary": false,
+      "key": "example_den_2",
+      "note": "Leakless D, coefficient of z^2",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "example_den_3": {
+      "auxiliary": false,
+      "key": "example_den_3",
+      "note": "Leakless D, coefficient of z^1",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "example_e": {
+      "auxiliary": false,
+      "key": "example_e",
+      "note": "Second rate vector, e",
+      "ratio": null,
+      "raw": "1/2",
+      "tex": "1/2",
+      "word": null
+    },
+    "example_num_1": {
+      "auxiliary": false,
+      "key": "example_num_1",
+      "note": "Leakless N_U, coefficient of z^2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "example_num_2": {
+      "auxiliary": false,
+      "key": "example_num_2",
+      "note": "Leakless N_U, coefficient of z^1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "example_num_3": {
+      "auxiliary": false,
+      "key": "example_num_3",
+      "note": "Leakless N_U, coefficient of z^0",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "example_r": {
+      "auxiliary": false,
+      "key": "example_r",
+      "note": "Second rate vector, r",
+      "ratio": null,
+      "raw": "4/3",
+      "tex": "4/3",
+      "word": null
+    },
+    "example_u": {
+      "auxiliary": false,
+      "key": "example_u",
+      "note": "Second rate vector, u",
+      "ratio": null,
+      "raw": "3/2",
+      "tex": "3/2",
+      "word": null
+    },
+    "grid_m_max": {
+      "auxiliary": false,
+      "key": "grid_m_max",
+      "note": "Largest m in the full (s, d) grid",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "known_count": {
+      "auxiliary": false,
+      "key": "known_count",
+      "note": "Published counterexamples",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "known_square": {
+      "auxiliary": false,
+      "key": "known_square",
+      "note": "Of these, models with s = 0",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "pair_edges": {
+      "auxiliary": false,
+      "key": "pair_edges",
+      "note": "Surviving edge rates",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "pair_params": {
+      "auxiliary": false,
+      "key": "pair_params",
+      "note": "Parent rates p of the m = 2 pair",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "pair_rank_a": {
+      "auxiliary": false,
+      "key": "pair_rank_a",
+      "note": "Leakless rank, version A",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "pair_rank_b": {
+      "auxiliary": false,
+      "key": "pair_rank_b",
+      "note": "Leakless rank, version B",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "pair_vertices": {
+      "auxiliary": false,
+      "key": "pair_vertices",
+      "note": "Vertices of the m = 2 pair",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "square_m_max": {
+      "auxiliary": false,
+      "key": "square_m_max",
+      "note": "input_param: largest square m checked",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "triples_distinct": {
+      "auxiliary": false,
+      "key": "triples_distinct",
+      "note": "Distinct (m, s, d) triples realized",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    }
+  }
+}
